@@ -1,0 +1,76 @@
+id = "kmw/openkodo"
+name = "OpenKodo Usage"
+version = "1.0.0"
+plugin_api = 42
+author = "kmw"
+description = "OpenKodo subscription usage and reset times"
+
+
+[[setting]]
+key = "secret_tool"
+type = "string"
+label_key = "settings.secret_tool"
+default = "secret-tool"
+
+[[setting]]
+key = "credential_backend"
+type = "select"
+label_key = "settings.credential_backend"
+default = "secret_service"
+options = [
+  { value = "secret_service", label_key = "settings.backend_secret_service" },
+  { value = "kwallet", label_key = "settings.backend_kwallet" },
+]
+
+[[setting]]
+key = "kwallet_tool"
+type = "string"
+label_key = "settings.kwallet_tool"
+default = "kwallet-query"
+
+[[setting]]
+key = "wallet_name"
+type = "string"
+label_key = "settings.wallet_name"
+default = "kdewallet"
+
+[[setting]]
+key = "interval"
+type = "int"
+label_key = "settings.interval"
+default = 60
+min = 30
+max = 3600
+
+[[service]]
+id = "usage"
+entry = "service.luau"
+
+[[widget]]
+id = "bar"
+entry = "bar.luau"
+[widget.actions]
+left = "panel-toggle kmw/openkodo:details"
+
+[[widget.setting]]
+key = "show_7d"
+type = "bool"
+label_key = "settings.show_7d"
+default = false
+
+[[widget.setting]]
+key = "show_monthly"
+type = "bool"
+label_key = "settings.show_monthly"
+default = false
+
+[[panel]]
+id = "details"
+entry = "panel.luau"
+width = 310
+height = "content"
+max_height = 360
+placement = "attached"
+position = "auto"
+open_near_click = true
+
