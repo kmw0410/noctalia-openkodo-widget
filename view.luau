@@ -21,9 +21,12 @@ function M.tree(state)
   local data = state and state.data
   local children = {
     ui.row({ align = "center", justify = "space_between" }, {
-      ui.row({ align = "center", gap = 12 }, {
-        ui.image({ path = "logo.svg", width = 24, height = 24 }),
-        ui.image({ path = noctalia.isDarkMode() and "wordmark-dark.svg" or "wordmark-light.svg", width = 98, height = 23, fit = "contain" }),
+      ui.column({ align = "start", gap = 3 }, {
+        ui.row({ align = "center", gap = 12 }, {
+          ui.image({ path = "logo.svg", width = 24, height = 24 }),
+          ui.image({ path = noctalia.isDarkMode() and "wordmark-dark.svg" or "wordmark-light.svg", width = 98, height = 23, fit = "contain" }),
+        }),
+        ui.label({ text = noctalia.tr("usage.refresh", { seconds = tostring(math.clamp(tonumber(noctalia.getConfig("interval")) or 60, 30, 3600)) }), color = "on_surface_variant/0.7", fontSize = 10 }),
       }),
       ui.label({ text = data and (data.plan or "") or "", color = "on_surface_variant", fontSize = 12 }),
     }),

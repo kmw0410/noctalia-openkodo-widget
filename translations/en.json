@@ -25,5 +25,6 @@
   "error.credential_tool": "Could not start the credential tool",
   "settings.show_7d": "Show 7-day usage in bar",
   "settings.show_monthly": "Show monthly usage in bar",
-  "usage.monthly_short": "Month"
+  "usage.monthly_short": "Month",
+  "usage.refresh": "Refreshes every {seconds}s"
 }

@@ -25,5 +25,6 @@
   "error.credential_tool": "인증 정보 조회 도구를 실행할 수 없습니다",
   "settings.show_7d": "바에 7일 사용률 표시",
   "settings.show_monthly": "바에 월간 사용률 표시",
-  "usage.monthly_short": "월간"
+  "usage.monthly_short": "월간",
+  "usage.refresh": "{seconds}초마다 갱신"
 }
