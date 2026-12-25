@@ -17,8 +17,10 @@ local function meter(label, value, reset)
     ui.label({ text = reset and noctalia.tr("usage.reset", { time = string.gsub(string.gsub(reset, "T", " "), "Z", " UTC") }) or noctalia.tr("usage.no_reset"), color = "on_surface_variant", fontSize = 10, fontFamily = mono }),
   })
 end
-function M.tree(state)
+function M.tree(state, opts)
   local data = state and state.data
+  local refreshHovered = opts and opts.refreshHovered
+  local refreshed = opts and opts.refreshed
   local children = {
     ui.row({ align = "center", justify = "space_between" }, {
       ui.column({ align = "start", gap = 3 }, {
@@ -26,7 +28,12 @@ function M.tree(state)
           ui.image({ path = "logo.svg", width = 24, height = 24 }),
           ui.image({ path = noctalia.isDarkMode() and "wordmark-dark.svg" or "wordmark-light.svg", width = 98, height = 23, fit = "contain" }),
         }),
-        ui.label({ text = noctalia.tr("usage.refresh", { seconds = tostring(math.clamp(tonumber(noctalia.getConfig("interval")) or 60, 30, 3600)) }), color = "on_surface_variant/0.7", fontSize = 10 }),
+        ui.row({ align = "center", gap = 2 }, {
+          ui.row({ align = "center", justify = "center", padding = 2, onClick = "onRefresh", onHover = "onRefreshHover", tooltip = noctalia.tr("usage.refresh_now") }, {
+            ui.glyph({ name = "refresh", size = 12, color = refreshHovered and "primary" or "on_surface_variant" }),
+          }),
+          ui.label({ text = refreshed and noctalia.tr("usage.refreshed") or noctalia.tr("usage.refresh", { seconds = tostring(math.clamp(tonumber(noctalia.getConfig("interval")) or 60, 30, 3600)) }), color = refreshed and "primary" or "on_surface_variant/0.7", fontSize = 10 }),
+        }),
       }),
       ui.label({ text = data and (data.plan or "") or "", color = "on_surface_variant", fontSize = 12 }),
     }),

@@ -3,7 +3,7 @@
   "settings.interval": "갱신 주기 (초)",
   "usage.five_hours": "5시간",
   "usage.seven_days": "7일",
-  "usage.monthly": "월간 플랜",
+  "usage.monthly": "월간",
   "usage.used": "{value} 사용",
   "usage.reset": "초기화 {time}",
   "usage.no_reset": "초기화 시간 없음",
@@ -26,5 +26,7 @@
   "settings.show_7d": "바에 7일 사용률 표시",
   "settings.show_monthly": "바에 월간 사용률 표시",
   "usage.monthly_short": "월간",
-  "usage.refresh": "{seconds}초마다 갱신"
+  "usage.refresh": "{seconds}초마다 갱신",
+  "usage.refresh_now": "지금 새로고침",
+  "usage.refreshed": "갱신됨"
 }

@@ -3,7 +3,7 @@
   "settings.interval": "Refresh interval (seconds)",
   "usage.five_hours": "5 hours",
   "usage.seven_days": "7 days",
-  "usage.monthly": "Monthly plan",
+  "usage.monthly": "Monthly",
   "usage.used": "{value} used",
   "usage.reset": "Resets {time}",
   "usage.no_reset": "Reset time unavailable",
@@ -26,5 +26,7 @@
   "settings.show_7d": "Show 7-day usage in bar",
   "settings.show_monthly": "Show monthly usage in bar",
   "usage.monthly_short": "Month",
-  "usage.refresh": "Refreshes every {seconds}s"
+  "usage.refresh": "Refreshes every {seconds}s",
+  "usage.refresh_now": "Refresh now",
+  "usage.refreshed": "Refreshed"
 }

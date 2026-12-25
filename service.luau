@@ -63,3 +63,8 @@ end
 function onResume() update() end
 function onConfigChanged() update() end
 function onIpc(event) if event == "refresh" then update() end end
+noctalia.state.watch("usage.command", function(command)
+  if type(command) ~= "table" then return end
+  noctalia.state.set("usage.command", nil)
+  if command.action == "refresh" then update() end
+end)
